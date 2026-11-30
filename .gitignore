@@ -1,0 +1,12 @@
+# python junk
+__pycache__/
+*.pyc
+
+# mac / editor files
+.DS_Store
+.vscode/
+.ipynb_checkpoints/
+
+# virtual environments
+venv/
+.venv/

@@ -1,0 +1,253 @@
+/* styling for app.py - Dash loads everything in assets/ automatically */
+
+/* Dash 4 colors its checkboxes, slider, dropdown etc. with these variables.
+   default is purple, swap it for a dark slate blue that fits the header */
+:root {
+    --Dash-Fill-Interactive-Strong: #34495e;
+    --Dash-Fill-Interactive-Weak: rgba(52, 73, 94, 0.12);
+    --Dash-Fill-Primary-Hover: rgba(52, 73, 94, 0.08);
+    --Dash-Fill-Primary-Active: rgba(52, 73, 94, 0.16);
+}
+
+body {
+    margin: 0;
+    background: #f2f3f5;
+    font-family: Arial, sans-serif;
+    color: #333;
+}
+
+/* ---- header ---- */
+.header {
+    background: #1f2a36;
+    color: white;
+    padding: 18px 24px;
+}
+.header h2 {
+    margin: 0 0 4px 0;
+    font-size: 22px;
+}
+.header .subtitle {
+    color: #c5cdd6;
+    font-size: 14px;
+}
+
+/* ---- tabs ---- */
+.tabs {
+    background: #1f2a36;
+    padding: 0 16px;
+    border: none !important;
+}
+.tab {
+    background: transparent !important;
+    color: #c5cdd6 !important;
+    border: none !important;
+    border-bottom: 3px solid transparent !important;
+    padding: 10px 16px !important;
+    font-size: 14px;
+}
+.tab:hover {
+    color: white !important;
+}
+.tab--selected, .tab--selected:hover {
+    background: #f2f3f5 !important;
+    color: #1f2a36 !important;
+    font-weight: bold;
+    border-radius: 6px 6px 0 0;
+    border-bottom: 3px solid #f2f3f5 !important;
+}
+
+/* ---- page layout ---- */
+.tab-body {
+    display: flex;
+    gap: 16px;
+    padding: 16px;
+    align-items: flex-start;
+}
+.main-area {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+.card-row {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+.card-row > .card {
+    min-width: 320px;
+}
+
+/* white box around each chart */
+.card {
+    background: white;
+    border: 1px solid #dde1e6;
+    border-radius: 8px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+    padding: 6px;
+    overflow: hidden;
+}
+
+/* ---- controls panel ---- */
+.controls {
+    width: 230px;
+    flex-shrink: 0;
+    background: white;
+    border: 1px solid #dde1e6;
+    border-radius: 8px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+    padding: 16px;
+}
+.controls h4 {
+    margin: 0 0 4px 0;
+    font-size: 15px;
+}
+.control-label {
+    font-weight: bold;
+    font-size: 13px;
+    margin-top: 18px;
+    margin-bottom: 6px;
+}
+.small-text {
+    font-size: 12px;
+    color: #666;
+}
+
+/* "?" help icons */
+.help {
+    display: inline-block;
+    width: 15px;
+    height: 15px;
+    line-height: 15px;
+    margin-left: 4px;
+    border-radius: 50%;
+    background: #dde1e6;
+    color: #34495e;
+    font-size: 11px;
+    text-align: center;
+    cursor: help;
+}
+
+/* buttons */
+.event-buttons {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    margin-top: 8px;
+}
+.event-btn, .clear-btn {
+    font-family: Arial, sans-serif;
+    font-size: 12px;
+    padding: 6px 4px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+.event-btn {
+    background: white;
+    color: #34495e;
+    border: 1px solid #b8c2cc;
+}
+.event-btn:hover {
+    background: #eef1f4;
+}
+.clear-btn {
+    width: 100%;
+    margin-top: 8px;
+    background: #34495e;
+    color: white;
+    border: 1px solid #34495e;
+}
+.clear-btn:hover {
+    background: #2a3b4c;
+}
+
+/* ---- summary strip ---- */
+.summary-strip {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+}
+.stat-card {
+    background: white;
+    border: 1px solid #dde1e6;
+    border-radius: 8px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+    padding: 12px 14px;
+}
+.stat-label {
+    font-size: 12px;
+    color: #666;
+}
+.stat-value {
+    font-size: 24px;
+    font-weight: bold;
+    color: #222;
+    margin: 4px 0;
+}
+.stat-note {
+    font-size: 12px;
+    color: #777;
+}
+.swatch {
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    border-radius: 3px;
+    margin-right: 8px;
+}
+
+/* ---- about tab ---- */
+.about-wrap {
+    padding: 16px;
+}
+.about {
+    max-width: 820px;
+    padding: 8px 28px 24px 28px;
+    line-height: 1.5;
+    font-size: 14px;
+}
+.about h3 {
+    margin-top: 22px;
+    font-size: 16px;
+}
+.about a {
+    color: #2c6fa8;
+}
+.counts-table {
+    border-collapse: collapse;
+    font-size: 13px;
+}
+.counts-table th, .counts-table td {
+    border-bottom: 1px solid #e5e7ea;
+    padding: 6px 14px;
+    text-align: left;
+}
+.counts-table th {
+    color: #666;
+    font-weight: normal;
+}
+
+/* narrow screens: stack the controls on top */
+@media (max-width: 900px) {
+    .tab-body {
+        flex-direction: column;
+    }
+    .controls {
+        width: auto;
+    }
+    .summary-strip {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* From / To month pickers in the date range section */
+.range-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 6px;
+}
+.range-label {
+    width: 34px;
+}

@@ -1,0 +1,78 @@
+high-GPR cutoff (top 10% of months): GPR >= 157.3, 32 months
+high-GPR months: Sep 2001, Oct 2001, Nov 2001, Dec 2001, Jan 2002, Apr 2002, May 2002, Sep 2002, Oct 2002, Nov 2002, Dec 2002, Jan 2003, Feb 2003, Mar 2003, Apr 2003, May 2003, Jul 2005, Feb 2022, Mar 2022, Apr 2022, Oct 2023, Jan 2024, Apr 2024, Mar 2025, May 2025, Jun 2025, Jan 2026, Mar 2026, Apr 2026, May 2026, Jun 2026, Jul 2026
+high-GPR months in 2025-2026: 9 of 32
+
+1) slope of log(volatility) on GPR, one metal at a time (same as STAT 512 table 2)
+  Gold      slope=+0.00043  p=0.280  (+100 GPR -> +4.4% vol)  r=+0.06
+  Silver    slope=-0.00027  p=0.575  (+100 GPR -> -2.6% vol)  r=-0.03
+  Palladium slope=+0.00175  p=0.000  (+100 GPR -> +19.1% vol)  r=+0.23
+  Platinum  slope=+0.00141  p=0.001  (+100 GPR -> +15.2% vol)  r=+0.19
+  Copper    slope=-0.00076  p=0.057  (+100 GPR -> -7.3% vol)  r=-0.11
+
+2) median volatility (%), normal vs high-GPR months
+  Gold      normal=0.93  high=0.90  ratio=0.97  (Mann-Whitney p=0.700)
+  Silver    normal=1.64  high=1.36  ratio=0.83  (Mann-Whitney p=0.085)
+  Palladium normal=1.89  high=2.49  ratio=1.32  (Mann-Whitney p=0.008)
+  Platinum  normal=1.33  high=1.70  ratio=1.28  (Mann-Whitney p=0.016)
+  Copper    normal=1.41  high=1.34  ratio=0.95  (Mann-Whitney p=0.093)
+
+3) is it driven by a few months? same slopes without the 5 highest-GPR months
+  dropped: Oct 2001, Sep 2001, Mar 2003, Mar 2026, Mar 2022
+  Gold      slope=-0.00026  p=0.655
+  Silver    slope=-0.00064  p=0.355
+  Palladium slope=+0.00205  p=0.001
+  Platinum  slope=+0.00136  p=0.032
+  Copper    slope=-0.00071  p=0.219
+
+4) by period
+  2000-2007
+    Gold      r=+0.09  p=0.417  n=88
+    Silver    r=-0.02  p=0.848  n=88
+    Palladium r=+0.26  p=0.026  n=76
+    Platinum  r=+0.36  p=0.003  n=67
+    Copper    r=-0.29  p=0.006  n=88
+  2008-2019
+    Gold      r=-0.27  p=0.001  n=144
+    Silver    r=-0.31  p=0.000  n=144
+    Palladium r=-0.13  p=0.128  n=133
+    Platinum  r=-0.23  p=0.009  n=130
+    Copper    r=-0.24  p=0.004  n=144
+  2020-2026
+    Gold      r=+0.24  p=0.032  n=82
+    Silver    r=+0.08  p=0.480  n=82
+    Palladium r=+0.22  p=0.048  n=82
+    Platinum  r=+0.11  p=0.328  n=82
+    Copper    r=+0.08  p=0.463  n=82
+
+5) event months: volatility vs that metal's median
+  9/11         GPR=499  Gold 1.9x, Silver 1.3x, Palladium 1.3x, Platinum 1.9x, Copper 0.6x
+  Oct 2001     GPR=513  Gold 0.8x, Silver 0.7x, Palladium 1.7x, Platinum 1.3x, Copper 0.6x
+  Iraq         GPR=359  Gold 1.3x, Silver 0.6x, Palladium 1.2x, Platinum 1.0x, Copper 1.1x
+  Crimea       GPR=120  Gold 1.1x, Silver 0.8x, Palladium 0.6x, Platinum 0.5x, Copper 1.0x
+  Ukraine      GPR=319  Gold 1.5x, Silver 1.5x, Palladium 2.5x, Platinum 1.6x, Copper 1.3x
+  Israel-Hamas GPR=198  Gold 0.9x, Silver 1.1x, Palladium 0.9x, Platinum 1.1x, Copper 0.7x
+  Mar 2026     GPR=330  Gold 2.6x, Silver 2.4x, Palladium 1.7x, Platinum 2.8x, Copper 1.1x
+
+6) highest-volatility month for each metal
+  Gold      Jan 2026  3.13%  GPR=168
+  Silver    Jan 2026  10.38%  GPR=168
+  Palladium Mar 2020  8.81%  GPR=82
+  Platinum  Jan 2026  6.97%  GPR=168
+  Copper    Oct 2008  6.16%  GPR=64
+
+7) correlation between metals' volatility (monthly)
+commodity  Gold  Silver  Palladium  Platinum  Copper
+commodity                                           
+Gold       1.00    0.78       0.50      0.59    0.50
+Silver     0.78    1.00       0.53      0.70    0.50
+Palladium  0.50    0.53       1.00      0.73    0.37
+Platinum   0.59    0.70       0.73      1.00    0.36
+Copper     0.50    0.50       0.37      0.36    1.00
+
+8) threats vs acts: slope of log(volatility) on GPRT and on GPRA (separate regressions)
+  corr(GPRT, GPRA) over the months = 0.56
+  Gold      GPRT slope=+0.00044 p=0.307 (+4.5% per +100)   GPRA slope=+0.00031 p=0.210 (+3.2% per +100)
+  Silver    GPRT slope=-0.00003 p=0.953 (-0.3% per +100)   GPRA slope=-0.00017 p=0.573 (-1.7% per +100)
+  Palladium GPRT slope=+0.00211 p=0.000 (+23.5% per +100)   GPRA slope=+0.00086 p=0.002 (+9.0% per +100)
+  Platinum  GPRT slope=+0.00220 p=0.000 (+24.6% per +100)   GPRA slope=+0.00056 p=0.044 (+5.7% per +100)
+  Copper    GPRT slope=-0.00059 p=0.172 (-5.7% per +100)   GPRA slope=-0.00044 p=0.077 (-4.3% per +100)

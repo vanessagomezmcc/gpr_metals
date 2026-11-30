@@ -1,0 +1,7 @@
+dash>=2.14
+plotly>=5.18
+pandas>=2.0
+numpy>=1.24
+xlrd>=2.0
+scipy>=1.10   # only for analysis.py
+yfinance>=0.2   # only for get_new_prices.py
