@@ -200,6 +200,9 @@ body {
 /* ---- about tab ---- */
 .about-wrap {
     padding: 16px;
+    position: absolute;
+    left: 50%;
+    transform: translate(-50%);
 }
 .about {
     max-width: 820px;

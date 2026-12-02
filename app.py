@@ -351,9 +351,10 @@ def make_boxplot(metals, brush, measure, cutoff):
                                              line=dict(color=LEGEND_GREY, width=1.5))))
 
     if len(sub) > 0 and (sub[measure] >= cutoff).sum() == 0:
-        fig.add_annotation(text="no high-GPR months in this date range",
+        fig.add_annotation(text="No high-GPR months in this date range",
                            xref="paper", yref="paper", x=0.5, y=0.5, showarrow=False,
-                           font=dict(size=11, color=CUTOFF_COLOR))
+                           font=dict(size=12, color=CUTOFF_COLOR, weight="bold"))
+        fig.update_traces(opacity=0.3)
 
     base_layout(fig, 420)
     add_title(fig, "Is volatility higher in high-GPR months?",
@@ -508,7 +509,7 @@ def help_icon(text):
 
 
 def card(graph_id, flex=1):
-    return html.Div(dcc.Graph(id=graph_id, config={"displaylogo": False}),
+    return html.Div(dcc.Graph(id=graph_id, config={"displaylogo": False, "modeBarButtonsToRemove" : ["lasso2d",]}),
                     className="card", style={"flex": flex})
 
 
@@ -523,10 +524,11 @@ controls = html.Div([
     dcc.Checklist(id="metals", options=METALS, value=["Gold", "Silver", "Palladium"],
                   labelStyle={"display": "block"}),
 
-    html.Div("High-GPR months = top ...", className="control-label"),
+    #html.Div("High-GPR months = top ...", className="control-label"),
+    html.Div("Top X% of High-GPR Values", className="control-label"),
     dcc.Slider(id="cutoff", min=5, max=30, step=5, value=10,
                marks={v: f"{v}%" for v in [5, 10, 15, 20, 25, 30]}),
-    html.Div(id="cutoff-text", className="small-text"),
+    html.Div(id="cutoff-text", className="small-text", style={"marginTop": "10px"}),
 
     html.Div("Options", className="control-label"),
     dcc.Checklist(id="options",
