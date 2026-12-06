@@ -111,7 +111,7 @@ body {
 }
 .small-text {
     font-size: 12px;
-    color: #666;
+    color: #595959;
 }
 
 /* "?" help icons */
@@ -134,7 +134,8 @@ body {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 6px;
-    margin-top: 8px;
+    margin-top: 15px;
+    margin-bottom: 15px;
 }
 .event-btn, .clear-btn {
     font-family: Arial, sans-serif;
@@ -153,7 +154,7 @@ body {
 }
 .clear-btn {
     width: 100%;
-    margin-top: 8px;
+    margin-top: 0px;
     background: #34495e;
     color: white;
     border: 1px solid #34495e;
@@ -163,6 +164,37 @@ body {
 }
 
 /* ---- summary strip ---- */
+
+.summary-toggle {
+    position: relative;
+    top: 12px;
+    z-index: 10;
+    list-style: none;
+    cursor: pointer;
+    width: fit-content;
+    margin-left: auto;
+    margin-bottom: -20px;
+    margin-right: 10px;
+    line-height: 20px;
+    padding: 0 5px;
+    font-size: 20px;
+}
+
+.summary-toggle::before {
+    top: 150px;
+    content: "+";
+}
+
+details[open] > .summary-toggle::before {
+    top:12px;
+    content: "-";
+}
+
+.main-area > details:not([open]) {
+    height: 0;
+    margin-bottom: -15px;
+}
+
 .summary-strip {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
@@ -177,7 +209,7 @@ body {
 }
 .stat-label {
     font-size: 12px;
-    color: #666;
+    color: #595959;
 }
 .stat-value {
     font-size: 24px;
@@ -187,7 +219,7 @@ body {
 }
 .stat-note {
     font-size: 12px;
-    color: #777;
+    color: #595959;
 }
 .swatch {
     display: inline-block;
