@@ -128,6 +128,7 @@ Determine how a user naturally interacts with the dashboard, given only the nece
 - Iterate on feedback in between each round
 
 **Changes**
+<br><br>
 Round One
 - Clearer labels of controls to make their function more clear
 - Removed lasso interaction to prevent undesired, dashboard breaking behavior
