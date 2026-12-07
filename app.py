@@ -340,7 +340,7 @@ def make_scatter(metals, brush, measure, log_y, show_trend, clicked_month):
         fig.add_trace(go.Scatter(
             x=inside[measure], y=inside["volatility_pct"], mode="markers", name=m,
             marker=dict(size=8, color=COLORS[m], opacity=0.75,
-                        line=dict(color="white", width=1)), zorder=1,
+                        line=dict(color="white", width=1)),
             customdata=np.stack([inside["date"].dt.strftime("%b %Y"), inside["date"].dt.strftime("%Y-%m-01")], axis=1),
             hovertemplate=m + "<br>%{customdata[0]}<br>" + measure + ": %{x:.0f}<br>volatility: %{y:.2f}%<extra></extra>",
         ))
@@ -355,7 +355,9 @@ def make_scatter(metals, brush, measure, log_y, show_trend, clicked_month):
             if log_y:
                 ys = np.exp(ys)
             fig.add_trace(go.Scatter(x=xs, y=ys, mode="lines", line=dict(color=COLORS[m], width=2),
-                                     showlegend=False, hoverinfo="skip", zorder=10))
+                                     showlegend=False, hoverinfo="skip"))
+
+    fig.data = sorted(fig.data, key=lambda t: t.mode == "lines")
 
     # ring the clicked month for every metal so you can compare them
     if clicked_month:
