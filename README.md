@@ -112,3 +112,36 @@ app.py            Dash app
 assets/style.css  page styling (Dash loads it automatically)
 data/             raw + processed data
 ```
+
+## User Testing
+
+**Purpose**
+Determine how a user naturally interacts with the dashboard, given only the necessary context. We wanted to figure out if users would be able to interpret the data as desired and identify where friction exists. Using this feedback, we wanted to iterate through different versions of the dashboard to minimize difficulties with interaction and accessibility and maximize what the user was able to take away.
+
+**Participants**
+3 College Students
+
+**Method**
+- 3 Rounds of testing, each with a different participant
+  - Each round consists of a series of tasks, where the participant's actions will be observed.
+  - Each round also includes a short interview
+- Iterate on feedback in between each round
+
+**Changes**
+Round One
+- Clearer labels of controls to make their function more clear
+- Removed lasso interaction to prevent undesired, dashboard breaking behavior
+- Bolded the "No high-GPR months" message in the boxplot, for better visibility
+
+Round Two
+- Added legend for timeline graph, too many metals selected caused misalignment
+- Added the option to close the summary strip
+- Removed redundant and unnecessary text (chart junk)
+- Limited user movement past min and max of the timeline
+
+Round Three
+- Repositioned the legend to prevent overlapping on narrower windows and create more spacing on the right side
+- Switched more info hover to buttons to make it easier for users to read the blurb.
+
+**Conclusion**
+User testing gave us insight into the issues that users faced while using our dashboard and how we could more effectively communicate the relationship between GPR and different types of metals. Through iterative testing, we were able to refine our concept and develop a smoother interaction process. This process highlighted the importance of clear controls, consistency across the visualizations, and reducing chart junk to avoid information paralysis. Although we had a small testing group of 3 participants, testing was still able to provide insight to improve our dashboard.
