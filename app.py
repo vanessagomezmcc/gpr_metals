@@ -120,17 +120,31 @@ def base_layout(fig, height):
 
 
 def add_title(fig, text, subtitle=""):
-    fig.update_layout(title=dict(text=text, x=0.02, y=0.97, yanchor="top",
-                                 font=dict(size=15, color="#222"),
-                                 subtitle=dict(text=subtitle, font=dict(size=11, color="#595959"))))
+    fig.update_layout(
+        title=dict(
+            text=text,
+            x=0.02,
+            y=0.97,
+            yanchor="top",
+            font=dict(size=15, color="#222"),
+            subtitle=dict(text=subtitle, font=dict(size=11, color="#595959")),
+        )
+    )
 
 
 def empty_figure(height, message):
     fig = base_layout(go.Figure(), height)
     fig.update_xaxes(visible=False)
     fig.update_yaxes(visible=False)
-    fig.add_annotation(text=message, xref="paper", yref="paper", x=0.5, y=0.5,
-                       showarrow=False, font=dict(size=12, color="#595959"))
+    fig.add_annotation(
+        text=message,
+        xref="paper",
+        yref="paper",
+        x=0.5,
+        y=0.5,
+        showarrow=False,
+        font=dict(size=12, color="#595959"),
+    )
     return fig
 
 
@@ -181,23 +195,38 @@ def make_timeseries(metals, brush, measure, cutoff, show_events, clicked_month):
     # subplot titles are annotations, make them smaller than the main title
     fig.update_annotations(font=dict(size=12, color="#555"))
 
-    fig.add_trace(go.Scatter(
-        x=gpr_monthly["date"], y=gpr_monthly[measure], name=measure,
-        mode="lines+markers", line=dict(color=GPR_COLOR, width=1.5),
-        marker=dict(size=3, color=GPR_COLOR),
-        hovertemplate=measure + ": %{y:.0f}<extra></extra>",
-        showlegend=True,
-    ), row=1, col=1)
+    fig.add_trace(
+        go.Scatter(
+            x=gpr_monthly["date"],
+            y=gpr_monthly[measure],
+            name=measure,
+            mode="lines+markers",
+            line=dict(color=GPR_COLOR, width=1.5),
+            marker=dict(size=3, color=GPR_COLOR),
+            hovertemplate=measure + ": %{y:.0f}<extra></extra>",
+            showlegend=True,
+        ),
+        row=1,
+        col=1,
+    )
 
     # dashed line for the high-GPR cutoff
     fig.add_hline(
         y=cutoff, line=dict(color=CUTOFF_COLOR, dash="dash", width=1), row=1, col=1
     )
     # label goes in the empty space after the last month so it never sits on the line
-    fig.add_annotation(x=1, xshift=10, y=cutoff,
-                       text="high-GPR<br>cutoff", showarrow=False, xanchor="left", yanchor="middle", xref="paper",
-                       align="left",
-                       font=dict(size=10, color=CUTOFF_COLOR))
+    fig.add_annotation(
+        x=1,
+        xshift=10,
+        y=cutoff,
+        text="high-GPR<br>cutoff",
+        showarrow=False,
+        xanchor="left",
+        yanchor="middle",
+        xref="paper",
+        align="left",
+        font=dict(size=10, color=CUTOFF_COLOR),
+    )
 
     # shade every high-GPR month in the volatility panel.
     # shifted half a month so the band is centered on that month's point.
@@ -242,31 +271,62 @@ def make_timeseries(metals, brush, measure, cutoff, show_events, clicked_month):
         has_data = sub["volatility_pct"].notna()
 
         # the line, with breaks where a month is missing (palladium/platinum 2002-2010)
-        fig.add_trace(go.Scatter(
-            x=sub["date"], y=sub["volatility_pct"], name=m, mode="lines",
-            line=dict(color=COLORS[m], width=1.5), legendgroup=m, showlegend=False, hoverinfo="skip",
-        ), row=2, col=1)
+        fig.add_trace(
+            go.Scatter(
+                x=sub["date"],
+                y=sub["volatility_pct"],
+                name=m,
+                mode="lines",
+                line=dict(color=COLORS[m], width=1.5),
+                legendgroup=m,
+                showlegend=False,
+                hoverinfo="skip",
+            ),
+            row=2,
+            col=1,
+        )
 
         # the dots + hover. missing months get an invisible dot that says "no data",
         # otherwise the shared hover would show the value from the month next to it
-        hover = [f"{m}: {v:.2f}%" if ok else f"{m}: no data"
-                 for v, ok in zip(sub["volatility_pct"], has_data)]
-        fig.add_trace(go.Scatter(
-            x=sub["date"], y=sub["volatility_pct"].interpolate(limit_direction="both"),
-            name=m, mode="markers",
-            marker=dict(size=3, color=COLORS[m], opacity=np.where(has_data, 1, 0)), legendgroup=m,
-            showlegend=False, hovertext=hover, hovertemplate="%{hovertext}<extra></extra>",
-        ), row=2, col=1)
+        hover = [
+            f"{m}: {v:.2f}%" if ok else f"{m}: no data"
+            for v, ok in zip(sub["volatility_pct"], has_data)
+        ]
+        fig.add_trace(
+            go.Scatter(
+                x=sub["date"],
+                y=sub["volatility_pct"].interpolate(limit_direction="both"),
+                name=m,
+                mode="markers",
+                marker=dict(size=3, color=COLORS[m], opacity=np.where(has_data, 1, 0)),
+                legendgroup=m,
+                showlegend=False,
+                hovertext=hover,
+                hovertemplate="%{hovertext}<extra></extra>",
+            ),
+            row=2,
+            col=1,
+        )
         last = sub.dropna(subset=["volatility_pct"]).iloc[-1]
         ends.append((last["volatility_pct"], last["date"], m))
 
         # legend trace connecting lines+markers
 
-        fig.add_trace(go.Scatter(
-            x=[None], y=[None], name=m, mode="lines+markers",
-            line=dict(color=COLORS[m], width=1.5), legendgroup=m, marker=dict(size=3, color=COLORS[m],
-            opacity=np.where(has_data, 1, 0)), showlegend=True, hoverinfo="skip",
-        ), row=2, col=1)
+        fig.add_trace(
+            go.Scatter(
+                x=[None],
+                y=[None],
+                name=m,
+                mode="lines+markers",
+                line=dict(color=COLORS[m], width=1.5),
+                legendgroup=m,
+                marker=dict(size=3, color=COLORS[m], opacity=np.where(has_data, 1, 0)),
+                showlegend=True,
+                hoverinfo="skip",
+            ),
+            row=2,
+            col=1,
+        )
 
     #
 
@@ -304,14 +364,34 @@ def make_timeseries(metals, brush, measure, cutoff, show_events, clicked_month):
     # "x unified" = one tooltip per panel listing every line for that month
     # remove plotly's dotted drag boxes whenever the date range changes, the yellow band
     # shows the range instead (otherwise old boxes stay after clicking an event button)
-    fig.update_layout(dragmode="select", selectdirection="h", hovermode="x unified",
-                    uirevision="ts", selections=[], selectionrevision=str(brush),
-                    margin=dict(t=95, l=10), legend=dict(orientation="v", xref='container', xanchor='right', yref='paper',
-                    x=1, y=0, yanchor='bottom', traceorder="grouped",
-                    entrywidth=0.1, entrywidthmode="fraction"))
-    fig.update_xaxes(range=[df["date"].min() - pd.Timedelta(days=60),
-                            df["date"].max() + pd.Timedelta(days=60)],
-                     hoverformat="%b %Y")
+    fig.update_layout(
+        dragmode="select",
+        selectdirection="h",
+        hovermode="x unified",
+        uirevision="ts",
+        selections=[],
+        selectionrevision=str(brush),
+        margin=dict(t=95, l=10),
+        legend=dict(
+            orientation="v",
+            xref="container",
+            xanchor="right",
+            yref="paper",
+            x=1,
+            y=0,
+            yanchor="bottom",
+            traceorder="grouped",
+            entrywidth=0.1,
+            entrywidthmode="fraction",
+        ),
+    )
+    fig.update_xaxes(
+        range=[
+            df["date"].min() - pd.Timedelta(days=60),
+            df["date"].max() + pd.Timedelta(days=60),
+        ],
+        hoverformat="%b %Y",
+    )
     fig.update_yaxes(title_text=measure, row=1, col=1)
     fig.update_yaxes(title_text="volatility (%)", row=2, col=1)
     return fig
@@ -337,13 +417,31 @@ def make_scatter(metals, brush, measure, log_y, show_trend, clicked_month):
     for m in metals:
         sub = df[df["commodity"] == m]
         inside = sub[in_brush(sub["date"], brush)]
-        fig.add_trace(go.Scatter(
-            x=inside[measure], y=inside["volatility_pct"], mode="markers", name=m,
-            marker=dict(size=8, color=COLORS[m], opacity=0.75,
-                        line=dict(color="white", width=1)),
-            customdata=np.stack([inside["date"].dt.strftime("%b %Y"), inside["date"].dt.strftime("%Y-%m-01")], axis=1),
-            hovertemplate=m + "<br>%{customdata[0]}<br>" + measure + ": %{x:.0f}<br>volatility: %{y:.2f}%<extra></extra>",
-        ))
+        fig.add_trace(
+            go.Scatter(
+                x=inside[measure],
+                y=inside["volatility_pct"],
+                mode="markers",
+                name=m,
+                marker=dict(
+                    size=8,
+                    color=COLORS[m],
+                    opacity=0.75,
+                    line=dict(color="white", width=1),
+                ),
+                customdata=np.stack(
+                    [
+                        inside["date"].dt.strftime("%b %Y"),
+                        inside["date"].dt.strftime("%Y-%m-01"),
+                    ],
+                    axis=1,
+                ),
+                hovertemplate=m
+                + "<br>%{customdata[0]}<br>"
+                + measure
+                + ": %{x:.0f}<br>volatility: %{y:.2f}%<extra></extra>",
+            )
+        )
 
         # simple least squares line for each metal (on log vol if the axis is log).
         # the fit is on GPR itself, so on the log x-axis the line can look slightly curved
@@ -354,8 +452,16 @@ def make_scatter(metals, brush, measure, log_y, show_trend, clicked_month):
             ys = intercept + slope * xs
             if log_y:
                 ys = np.exp(ys)
-            fig.add_trace(go.Scatter(x=xs, y=ys, mode="lines", line=dict(color=COLORS[m], width=2),
-                                     showlegend=False, hoverinfo="skip"))
+            fig.add_trace(
+                go.Scatter(
+                    x=xs,
+                    y=ys,
+                    mode="lines",
+                    line=dict(color=COLORS[m], width=2),
+                    showlegend=False,
+                    hoverinfo="skip",
+                )
+            )
 
     fig.data = sorted(fig.data, key=lambda t: t.mode == "lines")
 
@@ -382,9 +488,13 @@ def make_scatter(metals, brush, measure, log_y, show_trend, clicked_month):
     # add_title(fig, "Do metals get shakier when GPR spikes?",
     #           f"One dot = one metal-month. x: {measure} (log scale), y: volatility ({y_note})")
     add_title(fig, "Do metals get shakier when GPR spikes?")
-    fig.update_layout(xaxis_title=f"{measure} index (log scale)", yaxis_title="volatility (%)",
-                      legend=dict(orientation="h", y=-0.32, x=0), hovermode="closest",
-                      margin=dict(t=50, b=100))
+    fig.update_layout(
+        xaxis_title=f"{measure} index (log scale)",
+        yaxis_title="volatility (%)",
+        legend=dict(orientation="h", y=-0.32, x=0),
+        hovermode="closest",
+        margin=dict(t=50, b=100),
+    )
     # only a few round ticks, the default log ticks (2, 3, 4, ...) are too crowded
     fig.update_xaxes(type="log", tickvals=[25, 50, 100, 200, 400, 800])
     if log_y:
@@ -469,8 +579,14 @@ def make_boxplot(metals, brush, measure, cutoff):
     # pad the x-axis when only 1-2 metals are picked so a box can't fill the whole chart
     add_title(fig, "Is volatility higher in high-GPR months?")
     pad = max(0.5, (3 - len(metals)) / 2 + 0.5)
-    fig.update_layout(boxmode="group", boxgap=0.3, boxgroupgap=0.15, yaxis_title="volatility (%)",
-                      legend=dict(orientation="h", y=-0.12, x=0), margin=dict(t=60, b=80))
+    fig.update_layout(
+        boxmode="group",
+        boxgap=0.3,
+        boxgroupgap=0.15,
+        yaxis_title="volatility (%)",
+        legend=dict(orientation="h", y=-0.12, x=0),
+        margin=dict(t=60, b=80),
+    )
     fig.update_xaxes(range=[-pad, len(metals) - 1 + pad])
     return fig
 
@@ -599,8 +715,9 @@ def make_summary(cards):
     return out
 
 
-def make_country_timeseries(code):
+def make_country_timeseries(code, measure):
     col = "GPRC_" + code
+    label = "Volatility" if measure == "volatility_pct" else "Returns"
     fig = make_subplots(
         rows=2,
         cols=1,
@@ -608,7 +725,7 @@ def make_country_timeseries(code):
         vertical_spacing=0.1,
         subplot_titles=(
             f"Country GPR: {COUNTRY_NAMES[code]}",
-            "Gold monthly volatility (%)",
+            f"Gold Monthly {label}",
         ),
     )
     fig.update_annotations(font=dict(size=12, color="#555"))
@@ -627,7 +744,7 @@ def make_country_timeseries(code):
     fig.add_trace(
         go.Scatter(
             x=country_df["date"],
-            y=country_df["volatility_pct"],
+            y=country_df[measure],
             mode="lines",
             line=dict(color=COLORS["Gold"], width=1.5),
             showlegend=False,
@@ -637,10 +754,12 @@ def make_country_timeseries(code):
         col=1,
     )
     base_layout(fig, 440)
-    add_title(fig, f"Does risk in {COUNTRY_NAMES[code]} move with gold volatility?")
+    add_title(
+        fig, f"Does risk in {COUNTRY_NAMES[code]} move with gold's {label.lower()}?"
+    )
     fig.update_layout(margin=dict(t=80))
     fig.update_yaxes(title_text="share of articles (%)", row=1, col=1)
-    fig.update_yaxes(title_text="volatility (%)", row=2, col=1)
+    fig.update_yaxes(title_text=label.lower(), row=2, col=1)
     return fig
 
 
@@ -685,26 +804,36 @@ app.title = "Geopolitical Risk & Precious Metals"
 
 def help_icon(text):
     # "?" circle, the text shows up when you hover over it
-    #return html.Span("?", title=text, className="help")
-    return html.Details([
-        html.Summary("?", className="help",
-                     style={"display": "inline-block", "cursor": "pointer"}),
-        html.Div(text, className="small-text", style={
-            "position": "absolute",
-            "left": "100%",
-            "top": 0,
-            "marginLeft": "6px",
-            "width": "220px",
-            "padding": "8px",
-            "background": "white",
-            "border": "1px solid #bbb",
-            "borderRadius": "4px",
-            "zIndex": 20,
-            "textAlign": "left",
-            "textTransform": "none",
-            "fontWeight": "normal",
-        }),
-    ], style={"display": "inline-block", "position": "relative"})
+    # return html.Span("?", title=text, className="help")
+    return html.Details(
+        [
+            html.Summary(
+                "?",
+                className="help",
+                style={"display": "inline-block", "cursor": "pointer"},
+            ),
+            html.Div(
+                text,
+                className="small-text",
+                style={
+                    "position": "absolute",
+                    "left": "100%",
+                    "top": 0,
+                    "marginLeft": "6px",
+                    "width": "220px",
+                    "padding": "8px",
+                    "background": "white",
+                    "border": "1px solid #bbb",
+                    "borderRadius": "4px",
+                    "zIndex": 20,
+                    "textAlign": "left",
+                    "textTransform": "none",
+                    "fontWeight": "normal",
+                },
+            ),
+        ],
+        style={"display": "inline-block", "position": "relative"},
+    )
 
 
 def card(graph_id, flex=1):
@@ -724,71 +853,131 @@ def card(graph_id, flex=1):
     )
 
 
-controls = html.Div([
-    html.H4("Controls"),
+controls = html.Div(
+    [
+        html.H4("Controls"),
+        html.Div(["GPR measure", help_icon(GPR_HELP)], className="control-label"),
+        dcc.Dropdown(
+            id="measure-gpr",
+            value="GPR",
+            clearable=False,
+            options=[{"label": v, "value": k} for k, v in GPR_MEASURES.items()],
+        ),
+        html.Div(
+            ["Metals (monthly volatility", help_icon(VOL_HELP), ")"],
+            className="control-label",
+        ),
+        dcc.Checklist(
+            id="metals",
+            options=METALS,
+            value=["Gold", "Silver", "Palladium"],
+            labelStyle={"display": "block"},
+        ),
+        # html.Div("High-GPR months = top ...", className="control-label"),
+        html.Div("Top X% of GPR values : high GPR cutoff", className="control-label"),
+        dcc.Slider(
+            id="cutoff",
+            min=5,
+            max=30,
+            step=5,
+            value=10,
+            marks={v: f"{v}%" for v in [5, 10, 15, 20, 25, 30]},
+            updatemode="drag",
+        ),
+        html.Div(id="cutoff-text", className="small-text", style={"marginTop": "10px"}),
+        html.Div("Timeline Options", className="control-label"),
+        dcc.Checklist(
+            id="options",
+            options=[{"label": "event labels", "value": "events"}],
+            value=["events"],
+            labelStyle={"display": "block"},
+        ),
+        html.Div("Scatter Plot Options", className="control-label"),
+        dcc.Checklist(
+            id="scatter-options",
+            options=[
+                {"label": "trend lines", "value": "trend"},
+                {"label": "log volatility axis", "value": "log"},
+            ],
+            value=["trend", "log"],
+            labelStyle={"display": "block"},
+        ),
+        html.Div("Date range", className="control-label"),
+        html.Div(
+            [
+                html.Div("From", className="small-text range-label"),
+                dcc.Dropdown(
+                    id="start-month",
+                    options=MONTH_OPTIONS,
+                    value=FIRST_MONTH,
+                    clearable=False,
+                    style={"flex": 1},
+                ),
+            ],
+            className="range-row",
+        ),
+        html.Div(
+            [
+                html.Div("To", className="small-text range-label"),
+                dcc.Dropdown(
+                    id="end-month",
+                    options=MONTH_OPTIONS,
+                    value=LAST_MONTH,
+                    clearable=False,
+                    style={"flex": 1},
+                ),
+            ],
+            className="range-row",
+        ),
+        # html.Div(id="brush-text", className="small-text"),
+        html.Div(
+            [
+                html.Button(label, id=key, n_clicks=0, className="event-btn")
+                for key, (label, start, end) in EVENT_RANGES.items()
+            ],
+            className="event-buttons",
+        ),
+        html.Button(
+            "Clear date range", id="clear-brush", n_clicks=0, className="clear-btn"
+        ),
+        html.P(
+            "Pick From / To months, drag across the time series, or use the event buttons "
+            "to set the date range. "
+            "Click a point in the scatterplot to mark that month everywhere.",
+            className="small-text",
+            style={"marginTop": "20px"},
+        ),
+    ],
+    className="controls",
+)
 
-    html.Div(["GPR measure", help_icon(GPR_HELP)], className="control-label"),
-    dcc.Dropdown(id="measure-gpr", value="GPR", clearable=False,
-                 options=[{"label": v, "value": k} for k, v in GPR_MEASURES.items()]),
-
-    html.Div(["Metals (monthly volatility", help_icon(VOL_HELP), ")"], className="control-label"),
-    dcc.Checklist(id="metals", options=METALS, value=["Gold", "Silver", "Palladium"],
-                  labelStyle={"display": "block"}),
-
-    #html.Div("High-GPR months = top ...", className="control-label"),
-    html.Div("Top X% of GPR values : high GPR cutoff", className="control-label"),
-    dcc.Slider(id="cutoff", min=5, max=30, step=5, value=10,
-               marks={v: f"{v}%" for v in [5, 10, 15, 20, 25, 30]}, updatemode='drag'),
-    html.Div(id="cutoff-text", className="small-text", style={"marginTop": "10px"}),
-
-    html.Div("Timeline Options", className="control-label"),
-    dcc.Checklist(id="options",
-                  options=[{"label": "event labels", "value": "events"}],
-                  value=["events"], labelStyle={"display": "block"}),
-    html.Div("Scatter Plot Options", className="control-label"),
-        dcc.Checklist(id="scatter-options",
-                      options=[{"label": "trend lines", "value": "trend"},
-                               {"label": "log volatility axis", "value": "log"}],
-                      value=["trend", "log"], labelStyle={"display": "block"}),
-
-    html.Div("Date range", className="control-label"),
-    html.Div([
-        html.Div("From", className="small-text range-label"),
-        dcc.Dropdown(id="start-month", options=MONTH_OPTIONS, value=FIRST_MONTH,
-                     clearable=False, style={"flex": 1}),
-    ], className="range-row"),
-    html.Div([
-        html.Div("To", className="small-text range-label"),
-        dcc.Dropdown(id="end-month", options=MONTH_OPTIONS, value=LAST_MONTH,
-                     clearable=False, style={"flex": 1}),
-    ], className="range-row"),
-    #html.Div(id="brush-text", className="small-text"),
-    html.Div([html.Button(label, id=key, n_clicks=0, className="event-btn")
-              for key, (label, start, end) in EVENT_RANGES.items()],
-             className="event-buttons"),
-    html.Button("Clear date range", id="clear-brush", n_clicks=0, className="clear-btn"),
-
-    html.P("Pick From / To months, drag across the time series, or use the event buttons "
-           "to set the date range. "
-           "Click a point in the scatterplot to mark that month everywhere.",
-           className="small-text", style={"marginTop": "20px"}),
-], className="controls")
-
-main_tab = html.Div([
-    controls,
-    html.Div([
-        html.Details([
-            html.Summary("", className="summary-toggle"),
-            html.Div(id="summary", className="summary-strip"),
-        ], open=True),
-        card("timeseries"),
-        html.Div([
-            card("scatter", 1.2),
-            card("boxplot", 1.2),
-            card("heatmap", 0.9),
-        ], className="card-row"),
-    ], className="main-area"),
-], className="tab-body")
+main_tab = html.Div(
+    [
+        controls,
+        html.Div(
+            [
+                html.Details(
+                    [
+                        html.Summary("", className="summary-toggle"),
+                        html.Div(id="summary", className="summary-strip"),
+                    ],
+                    open=True,
+                ),
+                card("timeseries"),
+                html.Div(
+                    [
+                        card("scatter", 1.2),
+                        card("boxplot", 1.2),
+                        card("heatmap", 0.9),
+                    ],
+                    className="card-row",
+                ),
+            ],
+            className="main-area",
+        ),
+    ],
+    className="tab-body",
+)
 
 tabs = [
     dcc.Tab(
@@ -1095,7 +1284,7 @@ def update_click(click, n_clicks):
     Output("boxplot", "figure"),
     Output("heatmap", "figure"),
     Output("summary", "children"),
-    #Output("brush-text", "children"),
+    # Output("brush-text", "children"),
     Output("cutoff-text", "children"),
     Input("metals", "value"),
     Input("measure-gpr", "value"),
@@ -1106,12 +1295,19 @@ def update_click(click, n_clicks):
     Input("click-store", "data"),
 )
 def update_main(metals, measure, top_pct, options, scatter_options, brush, clicked):
-    metals = [m for m in METALS if m in (metals or [])]   # keep a fixed order
+    metals = [m for m in METALS if m in (metals or [])]  # keep a fixed order
     options = options or []
     cutoff = gpr_cutoff(measure, top_pct)
 
     ts = make_timeseries(metals, brush, measure, cutoff, "events" in options, clicked)
-    sc = make_scatter(metals, brush, measure, "log" in scatter_options, "trend" in scatter_options, clicked)
+    sc = make_scatter(
+        metals,
+        brush,
+        measure,
+        "log" in scatter_options,
+        "trend" in scatter_options,
+        clicked,
+    )
     if metals:
         bx = make_boxplot(metals, brush, measure, cutoff)
     else:
@@ -1120,12 +1316,12 @@ def update_main(metals, measure, top_pct, options, scatter_options, brush, click
     summary = make_summary(summary_numbers(metals, brush, measure, cutoff))
 
     # removed because led to redundancy + clutter
-    #if brush:
+    # if brush:
     #    s, e = pd.to_datetime(brush[0]), pd.to_datetime(brush[1])
     #    n = int(in_brush(gpr_monthly["date"], brush).sum())
     #    brush_text = f"{s:%b %Y} - {e:%b %Y} ({n} months)"
-    #else:
-        #brush_text = f"all months ({DATE_RANGE})"
+    # else:
+    # brush_text = f"all months ({DATE_RANGE})"
 
     n_high = int((gpr_monthly[measure] >= cutoff).sum())
     cutoff_text = f"{measure} >= {cutoff:.0f}  ({n_high} months)"
@@ -1141,7 +1337,7 @@ if country_df is not None:
         Input("measure", "value"),
     )
     def update_country(code, measure):
-        return make_country_timeseries(code), make_country_bars(code, measure)
+        return make_country_timeseries(code, measure), make_country_bars(code, measure)
 
 
 if __name__ == "__main__":
