@@ -408,7 +408,7 @@ def make_scatter(metals, brush, measure, log_y, show_trend, clicked_month):
                 x=out[measure],
                 y=out["volatility_pct"],
                 mode="markers",
-                marker=dict(size=6, color=FADED),
+                marker=dict(size=5, color=FADED, opacity=0.6),
                 name="outside date range",
                 hoverinfo="skip",
             )
@@ -423,11 +423,13 @@ def make_scatter(metals, brush, measure, log_y, show_trend, clicked_month):
                 y=inside["volatility_pct"],
                 mode="markers",
                 name=m,
+                # all 26 years: small and see-through so dense areas don't form a blob.
+                # a picked date range: fewer points, so make them bigger and solid
                 marker=dict(
-                    size=8,
+                    size=9 if brush else 6,
                     color=COLORS[m],
-                    opacity=0.75,
-                    line=dict(color="white", width=1),
+                    opacity=0.95 if brush else 0.45,
+                    line=dict(color="white", width=1 if brush else 0.5),
                 ),
                 customdata=np.stack(
                     [
@@ -452,12 +454,23 @@ def make_scatter(metals, brush, measure, log_y, show_trend, clicked_month):
             ys = intercept + slope * xs
             if log_y:
                 ys = np.exp(ys)
+            # white halo first, then the colored line on top
             fig.add_trace(
                 go.Scatter(
                     x=xs,
                     y=ys,
                     mode="lines",
-                    line=dict(color=COLORS[m], width=2),
+                    line=dict(color="white", width=6),
+                    showlegend=False,
+                    hoverinfo="skip",
+                )
+            )
+            fig.add_trace(
+                go.Scatter(
+                    x=xs,
+                    y=ys,
+                    mode="lines",
+                    line=dict(color=COLORS[m], width=3.5),
                     showlegend=False,
                     hoverinfo="skip",
                 )
@@ -502,7 +515,7 @@ def make_scatter(metals, brush, measure, log_y, show_trend, clicked_month):
     return fig
 
 
-def make_boxplot(metals, brush, measure, cutoff):
+def make_boxplot(metals, brush, measure, cutoff, log_y=False):
     sub = df[df["commodity"].isin(metals)]
     sub = sub[in_brush(sub["date"], brush)]
     fig = go.Figure()
@@ -523,6 +536,8 @@ def make_boxplot(metals, brush, measure, cutoff):
                     line=dict(color=COLORS[m], width=1.5),
                     fillcolor=fill,
                     boxpoints="outliers",
+                    # outliers smaller and lighter than the boxes so they don't pull the eye
+                    marker_opacity=0.6,
                     hovertemplate=m
                     + " - "
                     + group
@@ -545,6 +560,22 @@ def make_boxplot(metals, brush, measure, cutoff):
             )
 
     # legend in neutral grey so it doesn't look like it belongs to one metal
+    # say what the numbers above the boxes are
+    if any(a.text.startswith("<b>") for a in fig.layout.annotations):
+        fig.add_annotation(
+            x=0,
+            y=1.0,
+            xref="paper",
+            yref="paper",
+            xanchor="right",
+            yanchor="bottom",
+            xshift=-8,
+            showarrow=False,
+            text="high ÷ normal<br>median:",
+            font=dict(size=10, color="#595959"),
+            align="right",
+        )
+
     for group, fill in [("normal months", "white"), ("high-GPR months", LEGEND_GREY)]:
         fig.add_trace(
             go.Scatter(
@@ -585,9 +616,12 @@ def make_boxplot(metals, brush, measure, cutoff):
         boxgroupgap=0.15,
         yaxis_title="volatility (%)",
         legend=dict(orientation="h", y=-0.12, x=0),
-        margin=dict(t=60, b=80),
+        margin=dict(t=60, b=80, l=95),  # room for the "high ÷ normal" label
     )
     fig.update_xaxes(range=[-pad, len(metals) - 1 + pad])
+    # same log toggle as the scatterplot, so one extreme month doesn't squash the boxes
+    if log_y:
+        fig.update_yaxes(type="log", tickvals=[0.25, 0.5, 1, 2, 4, 8])
     return fig
 
 
@@ -892,7 +926,7 @@ controls = html.Div(
             value=["events"],
             labelStyle={"display": "block"},
         ),
-        html.Div("Scatter Plot Options", className="control-label"),
+        html.Div("Scatter & Boxplot Options", className="control-label"),
         dcc.Checklist(
             id="scatter-options",
             options=[
@@ -1309,7 +1343,7 @@ def update_main(metals, measure, top_pct, options, scatter_options, brush, click
         clicked,
     )
     if metals:
-        bx = make_boxplot(metals, brush, measure, cutoff)
+        bx = make_boxplot(metals, brush, measure, cutoff, "log" in scatter_options)
     else:
         bx = empty_figure(420, "pick at least one metal")
     hm = make_heatmap(metals, brush)
